@@ -1,0 +1,6 @@
+Título: PCista Guider - Aplicação Web Completa de Hardware, Avaliação e Otimização
+
+Modificações:
+Criação completa da aplicação web estática PCista Guider seguindo a estrutura obrigatória: index.html na raiz, páginas secundárias em html/ (montar-pc.html, avaliar-build.html e guia-otimizacao.html), folha de estilos moderna e acessível em css/style.css e scripts em javascript/ (main.js, montar.js, avaliar.js e otimizar.js).
+Explicação:
+A aplicação foi estruturada com caminhos estritamente relativos e scripts tradicionais sem módulos ES para garantir funcionamento pleno ao abrir o index.html localmente via protocolo file://. O layout adota tema escuro tecnológico com alto contraste, animações suaves com suporte a prefers-reduced-motion, menu responsivo acessível por teclado (Escape, Tab e aria-expanded), skip links, hierarquia semântica de títulos, rótulos explícitos em formulários, textos alternativos em imagens SVG embutidas e manipulação segura do DOM via createElement e textContent para prevenir XSS. Todas as validações e gerações de builds, relatórios e planos de otimização operam localmente no navegador, sem login, banco de dados ou envio real de e-mail.

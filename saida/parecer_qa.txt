@@ -1,0 +1,29 @@
+### Revisão de QA e Cibersegurança — PCista Guider
+
+#### O que está correto
+1. **Estrutura de pastas e navegação (`index.html`, `html/`, `css/`, `javascript/`)**:
+   - Arquivos organizados exatamente conforme o solicitado: `index.html` na raiz, páginas secundárias em `html/`, CSS em `css/style.css` e scripts em `javascript/`.
+   - Todos os caminhos relativos (`css/style.css`, `../css/style.css`, `html/*.html`, `../index.html#contato`, `../javascript/*.js`) estão corretos e funcionam localmente via protocolo `file://` sem necessidade de servidor ou módulos ES.
+   - Links de cabeçalho, botões de ação, cards e rodapé navegam corretamente entre todas as páginas, com `aria-current="page"` indicando a página ativa.
+
+2. **Atendimento ao escopo funcional**:
+   - **Montar PC (`html/montar-pc.html` + `javascript/montar.js`)**: exibe dicas práticas, oferece campos separados para Orçamento (com atalhos rápidos via chips), Objetivo e Preferência de Marca, valida os dados e gera uma build completa e coerente para cada combinação de orçamento × objetivo × marca.
+   - **Avaliar Build (`html/avaliar-build.html` + `javascript/avaliar.js`)**: permite avaliar PCs possuídos ou desejados, gera pontuação e barras de desempenho separadas para Games e Trabalho, analisa gargalos CPU/GPU, fonte e armazenamento, e exibe o relatório completo no painel abaixo do formulário.
+   - **Guia de Otimização (`html/guia-otimizacao.html` + `javascript/otimizar.js`)**: apresenta orientações seguras de software e um consultor interativo para overclock/undervolt, compatibilidade de softwares/drivers e otimizações por componente e sistema operacional, com alertas preventivos.
+   - **Formulário de contato (`index.html` + `javascript/main.js`)**: possui nome, e-mail, assunto, mensagem e botão de envio, valida obrigatoriedade, tamanho mínimo e formato de e-mail, e exibe aviso claro (antes e após o envio) de que a operação é 100% simulada, sem login, banco de dados ou envio real.
+
+3. **Acessibilidade e responsividade**:
+   - *Skip link* (`Ir para o conteúdo principal`) funcional para `#conteudo-principal` com `tabindex="-1"`.
+   - Navegação por teclado preservada com `:focus-visible` bem destacado, foco visível em inputs/selects e menu mobile acessível (`aria-expanded`, `aria-controls`, fechamento com `Esc` e retorno de foco ao botão).
+   - Hierarquia semântica de títulos (`h1` → `h2` → `h3` → `h4`) sem saltos, `<label for="...">` em todos os campos, `role="alert"` / `aria-live="polite"` para erros e resultados, e `alt` descritivo nas ilustrações SVG.
+   - Layout responsivo com breakpoints em `960px` e `760px` e suporte a `prefers-reduced-motion`.
+
+4. **Design e Cibersegurança**:
+   - Visual moderno em tema dark tech (ciano/violeta), bom contraste de texto, animações suaves de entrada/progresso e interface alinhada ao público de hardware.
+   - Nenhuma chave, credencial ou endpoint externo presente.
+   - Tratamento seguro de dados digitados pelo usuário: nenhuma utilização de `innerHTML`, `outerHTML` ou `eval`; toda renderização dinâmica nos relatórios e feedbacks utiliza `document.createElement` e `textContent`, prevenindo XSS.
+
+#### Pontos de atenção (não bloqueantes)
+- Nos formulários das páginas secundárias (`montar.js`, `avaliar.js` e `otimizar.js`), diferentemente do formulário de contato em `main.js`, ao falhar a validação o foco automático não é movido para o primeiro campo inválido — embora os erros sejam exibidos visualmente e anunciados via `role="alert"`. Como melhoria futura opcional, pode-se aplicar `firstInvalid.focus()` também nessas três páginas.
+
+STATUS: APROVADO

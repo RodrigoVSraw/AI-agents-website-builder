@@ -1,0 +1,67 @@
+### Plano de Trabalho — Projeto **PCista Guider**
+
+Recebi a especificação do projeto **PCista Guider** e estruturei o plano de tarefas para execução imediata. O objetivo é entregar uma aplicação web estática, moderna, acessível e 100% funcional localmente via abertura direta do `index.html` (protocolo `file://`).
+
+---
+
+### Tarefas para o Agente **Fullstack**
+
+#### 1. Estrutura de Arquivos e Navegação
+- Criar a estrutura de pastas obrigatória:
+  - `index.html` (página inicial / hub com visão geral, atalhos para as 3 áreas principais e formulário de contato).
+  - `html/` contendo as páginas secundárias:
+    - `html/montar-pc.html` (Área 1: Montar PC)
+    - `html/avaliar-build.html` (Área 2: Avaliar Build)
+    - `html/guia-otimizacao.html` (Área 3: Guia de Otimização)
+  - `css/` contendo a folha de estilos global e estilos específicos/componentes (ex.: `css/style.css`).
+  - `javascript/` contendo os scripts necessários (ex.: `javascript/main.js`, `javascript/montar.js`, `javascript/avaliar.js`, `javascript/otimizar.js`).
+- Garantir que todos os caminhos (links de navegação, CSS, JS e imagens/SVGs) sejam **relativos** e funcionem tanto a partir da raiz (`index.html`) quanto de dentro de `html/`, sem depender de servidor HTTP nem de ES Modules (`type="module"`), evitando bloqueios de CORS em `file://`.
+- Implementar menu de navegação consistente em todas as páginas com as 3 áreas principais (**Montar PC**, **Avaliar Build**, **Guia de Otimização**), link para **Início** e acesso ao **Contato**, além de menu responsivo (hambúrguer acessível via teclado) para dispositivos móveis.
+
+#### 2. Identidade Visual, Design Moderno, Animações e Acessibilidade
+- **Visual**: Tema escuro tecnológico moderno compatível com o universo de hardware/PCs (alto contraste, cartões bem definidos, tipografia legível, ícones ou ilustrações SVG com tema tech).
+- **Animações**: Transições suaves em cards/botões, animações de entrada de conteúdo e feedback visual na geração de builds/relatórios, respeitando `@media (prefers-reduced-motion: reduce)`.
+- **Acessibilidade**:
+  - Uso correto de landmarks (`<header>`, `<nav>`, `<main>`, `<section>`, `<footer>`) e skip link ("Ir para o conteúdo principal").
+  - Hierarquia semântica de títulos (`h1` único por página, seguido de `h2`, `h3`).
+  - Todos os campos de formulário com `<label for="...">` explicitamente associados e mensagens de erro acessíveis (`aria-live="polite"` ou `role="alert"`).
+  - Foco visível bem contrastado para navegação completa via teclado (`Tab`, `Shift+Tab`, `Enter`, `Space`, `Esc` no menu mobile).
+  - Textos alternativos (`alt`) descritivos em todas as imagens/ilustrações informativas (e `aria-hidden="true"` em ícones puramente decorativos).
+- **Responsividade**: Layout fluido adaptado para telas de celular, tablet e desktop.
+
+#### 3. Área 1 — Montar PC (`html/montar-pc.html`)
+- Exibir dicas iniciais úteis para escolha de peças (equilíbrio entre CPU/GPU, fonte com folga, dual-channel, SSD).
+- Implementar formulário acessível com campos separados para:
+  - **Orçamento** (faixas ou valor numérico em R$ com validação).
+  - **Objetivo** (ex.: Games Competitivos, Games AAA/Qualidade, Trabalho/Edição de Vídeo & 3D, Programação/Uso Geral).
+  - **Marca** (ex.: Preferência AMD, Preferência Intel, Sem preferência).
+- Lógica em JavaScript que cruze **Objetivo × Orçamento × Marca** e exiba dinamicamente na página uma sugestão detalhada de build (Processador, Placa de Vídeo, Placa-mãe, Memória RAM, Armazenamento, Fonte e Gabinete), estimativa de custo e justificativa/dicas específicas para aquela configuração.
+
+#### 4. Área 2 — Avaliar Build (`html/avaliar-build.html`)
+- Formulário para o usuário informar um PC desejado ou já possuído (nível/modelo de CPU, GPU, quantidade de RAM, tipo/capacidade de armazenamento, potência/qualidade da fonte e uso principal).
+- Lógica em JavaScript que avalie a configuração e exiba o **relatório em um campo/painel dedicado logo abaixo do formulário**, contemplando:
+  - Desempenho estimado e adequação para **Games**.
+  - Desempenho estimado e adequação para **Trabalho/Produtividade**.
+  - Análise de equilíbrio (possíveis gargalos CPU/GPU, suficiência de RAM/armazenamento, segurança da fonte) e sugestões práticas de melhoria.
+
+#### 5. Área 3 — Guia de Otimização (`html/guia-otimizacao.html`)
+- Conteúdo base organizado com **orientações seguras de configuração de software** para melhorar performance sem danificar hardware (ex.: drivers oficiais, plano de energia, gerenciamento de inicialização, limpeza lógica, monitoramento de temperaturas, perfil XMP/EXPO).
+- Formulário interativo onde o usuário seleciona/descreve o que deseja fazer, cobrindo:
+  - **Overclocks** (com alertas claros de segurança, limites térmicos e alternativas seguras como undervolt/PBO/XMP).
+  - **Compatibilidade de softwares** (requisitos, drivers, sistema operacional e conflitos comuns).
+  - **Otimizações em componentes** (CPU, GPU, RAM, Armazenamento/SSD, Sistema).
+- Exibir orientações personalizadas, passo a passo seguro e avisos de risco/prevenção abaixo do formulário.
+
+#### 6. Formulário de Contato (presente no `index.html` e acessível nas demais páginas)
+- Campos obrigatórios: **Nome**, **E-mail**, **Assunto**, **Mensagem** e botão **Enviar**.
+- Validação em JavaScript (além de atributos HTML acessíveis) garantindo preenchimento dos campos obrigatórios e validação de formato de e-mail válido, exibindo mensagens de erro claras por campo.
+- Exibir **aviso claro e visível** junto ao formulário — e também na mensagem de confirmação — informando que **o envio é simulado** (sem envio real de e-mail, sem banco de dados e sem backend).
+
+#### 7. Restrições Obrigatórias
+- Sem sistema de login, sem banco de dados, sem backend e sem envio real de e-mail.
+- Todo o código seguro contra XSS ao renderizar entradas do usuário no DOM (usar `textContent` ou sanitização/criação segura de nós DOM ao invés de `innerHTML` com dados não confiáveis).
+
+---
+
+### Próximo Passo
+Passo a palavra para o agente **Fullstack** implementar toda a estrutura, páginas, estilos, acessibilidade e scripts descritos acima. Após a entrega do Fullstack, o agente **QA/Cibersegurança** fará a revisão completa antes da decisão final de conclusão.

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Avalie uma build de PC desejada ou possuída no PCista Guider e veja o relatório completo para games e trabalho.">
+  <title>Avaliar Build — PCista Guider</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="PCista Guider — Página inicial">
+        <span class="brand-badge" aria-hidden="true">PC</span>
+        <span class="brand-text">PCista <strong>Guider</strong></span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menu de navegação">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav id="nav-menu" class="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="montar-pc.html">Montar PC</a></li>
+          <li><a href="avaliar-build.html" aria-current="page">Avaliar Build</a></li>
+          <li><a href="guia-otimizacao.html">Guia de Otimização</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" tabindex="-1">
+    <section class="page-banner section-pad">
+      <div class="container banner-grid">
+        <div class="animate-rise">
+          <span class="pill-tag">Área 2 • Diagnóstico de Hardware</span>
+          <h1>Avaliar Build</h1>
+          <p class="lead">Informe as especificações do computador que você já tem ou pretende adquirir. O relatório abaixo analisará o desempenho em games, trabalho, equilíbrio de peças e pontos de melhoria.</p>
+        </div>
+        <div class="banner-media animate-rise delay-1">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'><rect x='10' y='10' width='300' height='180' rx='18' fill='%23121829' stroke='%23283452' stroke-width='2.5'/><circle cx='95' cy='100' r='52' fill='none' stroke='%23253356' stroke-width='12'/><circle cx='95' cy='100' r='52' fill='none' stroke='%2300e5ff' stroke-width='12' stroke-dasharray='240 327' stroke-linecap='round' transform='rotate(-90 95 100)'/><text x='95' y='106' text-anchor='middle' font-family='sans-serif' font-size='20' font-weight='bold' fill='%23e2e8f0'>85%25</text><rect x='172' y='48' width='112' height='16' rx='6' fill='%23253356'/><rect x='172' y='48' width='94' height='16' rx='6' fill='%2300e5ff'/><rect x='172' y='88' width='112' height='16' rx='6' fill='%23253356'/><rect x='172' y='88' width='78' height='16' rx='6' fill='%237c4dff'/><rect x='172' y='128' width='112' height='16' rx='6' fill='%23253356'/><rect x='172' y='128' width='102' height='16' rx='6' fill='%2322c55e'/></svg>" alt="Gráfico de pontuação e barras comparativas de desempenho para jogos e produtividade">
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad bg-surface" aria-labelledby="titulo-form-avaliar">
+      <div class="container narrow-container">
+        <div class="section-head">
+          <h2 id="titulo-form-avaliar">Dados da configuração</h2>
+          <p>Selecione a categoria equivalente de cada componente para gerar o diagnóstico.</p>
+        </div>
+
+        <form id="form-avaliar" class="card form-card" novalidate>
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label for="avaliar-situacao">Situação do PC <span class="req" aria-hidden="true">*</span></label>
+              <select id="avaliar-situacao" name="situacao" required aria-describedby="erro-situacao">
+                <option value="possuido">Já possuo este PC (avaliar upgrades)</option>
+                <option value="desejado">Estou pensando em comprar/montar</option>
+              </select>
+              <span id="erro-situacao" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="avaliar-foco">Foco principal de avaliação <span class="req" aria-hidden="true">*</span></label>
+              <select id="avaliar-foco" name="foco" required aria-describedby="erro-foco">
+                <option value="ambos">Games e Trabalho (análise completa)</option>
+                <option value="games">Prioridade em Games</option>
+                <option value="trabalho">Prioridade em Trabalho / Produtividade</option>
+              </select>
+              <span id="erro-foco" class="field-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label for="avaliar-cpu">Nível do Processador (CPU) <span class="req" aria-hidden="true">*</span></label>
+              <select id="avaliar-cpu" name="cpu" required aria-describedby="erro-cpu">
+                <option value="">Selecione o nível da CPU...</option>
+                <option value="1">Básico / Antigo (Dual-core, Pentium, Core i3 antigo, Athlon)</option>
+                <option value="2">Entrada Atual (Ryzen 3, Ryzen 5 4500/5500, Core i3 12ª/13ª/14ª)</option>
+                <option value="3">Intermediário Forte (Ryzen 5 5600/7600, Core i5 12400/13400/14400)</option>
+                <option value="4">Avançado (Ryzen 7 5700X3D/7700X, Core i5 13600K/14600K, Core i7)</option>
+                <option value="5">Topo de Linha (Ryzen 7 7800X3D/9800X3D, Ryzen 9, Core i7/i9 14ª/Ultra)</option>
+              </select>
+              <span id="erro-cpu" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="avaliar-cpu-nome">Modelo da CPU (opcional)</label>
+              <input type="text" id="avaliar-cpu-nome" name="cpuNome" placeholder="Ex.: Ryzen 5 5600">
+            </div>
+          </div>
+
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label for="avaliar-gpu">Nível da Placa de Vídeo (GPU) <span class="req" aria-hidden="true">*</span></label>
+              <select id="avaliar-gpu" name="gpu" required aria-describedby="erro-gpu">
+                <option value="">Selecione o nível da GPU...</option>
+                <option value="1">Vídeo Integrado (UHD, Vega, Radeon 700M) ou GPU muito antiga</option>
+                <option value="2">Entrada Dedicada (GTX 1650, RX 6400, RX 6500 XT, RTX 2050)</option>
+                <option value="3">Intermediária (RTX 3060, RTX 4060, RX 6600, RX 7600)</option>
+                <option value="4">Intermediária Avançada (RTX 4070/Super, RX 7700 XT, RX 7800 XT)</option>
+                <option value="5">Topo de Linha (RTX 4080/4090, RTX 5070 Ti/5080, RX 7900 XT/XTX)</option>
+              </select>
+              <span id="erro-gpu" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="avaliar-gpu-nome">Modelo da GPU (opcional)</label>
+              <input type="text" id="avaliar-gpu-nome" name="gpuNome" placeholder="Ex.: RTX 4060 8GB">
+            </div>
+          </div>
+
+          <div class="form-row cols-3">
+            <div class="form-group">
+              <label for="avaliar-ram">Memória RAM <span class="req" aria-hidden="true">*</span></label>
+              <select id="avaliar-ram" name="ram" required aria-describedby="erro-ram">
+                <option value="">Selecione...</option>
+                <option value="4">4 GB ou menos</option>
+                <option value="8">8 GB</option>
+                <option value="16">16 GB</option>
+                <option value="32">32 GB</option>
+                <option value="64">64 GB ou mais</option>
+              </select>
+              <span id="erro-ram" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="avaliar-ssd">Armazenamento principal <span class="req" aria-hidden="true">*</span></label>
+              <select id="avaliar-ssd" name="armazenamento" required aria-describedby="erro-ssd">
+                <option value="">Selecione...</option>
+                <option value="hdd">Apenas HD mecânico</option>
+                <option value="sata_pequeno">SSD SATA até 240 GB</option>
+                <option value="sata_bom">SSD SATA 480 GB ou mais</option>
+                <option value="nvme_500">SSD NVMe 500 GB</option>
+                <option value="nvme_1tb">SSD NVMe 1 TB ou mais</option>
+              </select>
+              <span id="erro-ssd" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="avaliar-fonte">Fonte de Alimentação <span class="req" aria-hidden="true">*</span></label>
+              <select id="avaliar-fonte" name="fonte" required aria-describedby="erro-fonte">
+                <option value="">Selecione...</option>
+                <option value="generica">Genérica / Sem selo / Desconhecida</option>
+                <option value="450">400W a 450W com selo 80 Plus</option>
+                <option value="550">500W a 550W com selo 80 Plus</option>
+                <option value="650">650W a 700W com selo 80 Plus</option>
+                <option value="850">750W+ 80 Plus Gold/Platinum</option>
+              </select>
+              <span id="erro-fonte" class="field-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Gerar Relatório da Build</button>
+            <button type="reset" class="btn btn-ghost" id="btn-limpar-avaliar">Limpar</button>
+          </div>
+        </form>
+
+        <section id="relatorio-build" class="result-panel card animate-rise" aria-live="polite" hidden>
+          <div class="result-header">
+            <div>
+              <span class="pill-tag" id="relatorio-situacao-tag">Relatório Técnico</span>
+              <h3 id="relatorio-titulo">Diagnóstico da Build</h3>
+            </div>
+            <div class="score-badge" id="relatorio-nota-geral"></div>
+          </div>
+
+          <p id="relatorio-resumo" class="result-summary"></p>
+
+          <div class="report-grid">
+            <article class="report-block">
+              <div class="report-block-head">
+                <h4>Desempenho para Games</h4>
+                <span class="meter-label" id="games-nivel"></span>
+              </div>
+              <div class="meter-track" aria-hidden="true"><div class="meter-fill" id="games-barra"></div></div>
+              <p id="games-texto"></p>
+            </article>
+
+            <article class="report-block">
+              <div class="report-block-head">
+                <h4>Desempenho para Trabalho</h4>
+                <span class="meter-label" id="trabalho-nivel"></span>
+              </div>
+              <div class="meter-track" aria-hidden="true"><div class="meter-fill secondary" id="trabalho-barra"></div></div>
+              <p id="trabalho-texto"></p>
+            </article>
+          </div>
+
+          <div class="report-details-grid">
+            <div class="tips-box">
+              <h4>Análise de Equilíbrio e Gargalos</h4>
+              <p id="analise-gargalo"></p>
+            </div>
+            <div class="tips-box">
+              <h4>Energia e Armazenamento</h4>
+              <p id="analise-infra"></p>
+            </div>
+          </div>
+
+          <div class="tips-box">
+            <h4 id="titulo-recomendacoes">Recomendações práticas</h4>
+            <ul id="relatorio-recomendacoes" class="check-list"></ul>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand"><strong>PCista Guider</strong> — Orientação prática em hardware e software.</p>
+        <p class="footer-note">As avaliações são estimativas educativas baseadas no conjunto de componentes informado.</p>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <ul class="footer-links">
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="montar-pc.html">Montar PC</a></li>
+          <li><a href="guia-otimizacao.html">Guia de Otimização</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../javascript/main.js"></script>
+  <script src="../javascript/avaliar.js"></script>
+</body>
+</html>

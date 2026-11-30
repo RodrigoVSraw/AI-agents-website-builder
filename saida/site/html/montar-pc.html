@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Monte seu PC ideal no PCista Guider informando orçamento, objetivo de uso e preferência de marca.">
+  <title>Montar PC — PCista Guider</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo-principal">Ir para o conteúdo principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand" aria-label="PCista Guider — Página inicial">
+        <span class="brand-badge" aria-hidden="true">PC</span>
+        <span class="brand-text">PCista <strong>Guider</strong></span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menu de navegação">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav id="nav-menu" class="main-nav" aria-label="Navegação principal">
+        <ul>
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="montar-pc.html" aria-current="page">Montar PC</a></li>
+          <li><a href="avaliar-build.html">Avaliar Build</a></li>
+          <li><a href="guia-otimizacao.html">Guia de Otimização</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" tabindex="-1">
+    <section class="page-banner section-pad">
+      <div class="container banner-grid">
+        <div class="animate-rise">
+          <span class="pill-tag">Área 1 • Planejamento de Hardware</span>
+          <h1>Montar PC sob medida</h1>
+          <p class="lead">Defina seu orçamento, escolha seu objetivo principal e selecione sua preferência de marca. Geramos uma configuração equilibrada com dicas essenciais para evitar erros na compra.</p>
+        </div>
+        <div class="banner-media animate-rise delay-1">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'><rect x='10' y='10' width='300' height='180' rx='18' fill='%23121829' stroke='%23283452' stroke-width='2.5'/><rect x='36' y='40' width='110' height='120' rx='10' fill='%230b101d' stroke='%2300e5ff' stroke-width='2'/><rect x='58' y='62' width='66' height='66' rx='8' fill='%2318223d' stroke='%237c4dff' stroke-width='2.5'/><text x='91' y='101' text-anchor='middle' font-family='sans-serif' font-size='16' font-weight='bold' fill='%2300e5ff'>CPU</text><rect x='170' y='45' width='114' height='46' rx='8' fill='%23162038' stroke='%2300e5ff' stroke-opacity='0.6' stroke-width='2'/><text x='227' y='73' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='bold' fill='%23e2e8f0'>GPU + RAM</text><rect x='170' y='108' width='114' height='46' rx='8' fill='%23162038' stroke='%237c4dff' stroke-opacity='0.6' stroke-width='2'/><text x='227' y='136' text-anchor='middle' font-family='sans-serif' font-size='14' font-weight='bold' fill='%23e2e8f0'>NVMe + PSU</text></svg>" alt="Diagrama esquemático de seleção de peças: processador, placa de vídeo, memória RAM, SSD NVMe e fonte">
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad bg-surface" aria-labelledby="titulo-dicas-montagem">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="titulo-dicas-montagem">Dicas essenciais antes de escolher suas peças</h2>
+          <p>Boas práticas que protegem seu investimento e garantem longevidade ao setup.</p>
+        </div>
+        <div class="cards-grid cols-4">
+          <article class="card tip-card">
+            <h3>1. Equilíbrio CPU &times; GPU</h3>
+            <p>Para jogos, priorize a placa de vídeo. Para edição pesada e compilação, invista em mais núcleos no processador.</p>
+          </article>
+          <article class="card tip-card">
+            <h3>2. Dual-Channel na RAM</h3>
+            <p>Prefira dois pentes iguais (ex.: 2&times;8 GB ou 2&times;16 GB) em vez de apenas um, garantindo maior largura de banda.</p>
+          </article>
+          <article class="card tip-card">
+            <h3>3. Fonte confiável</h3>
+            <p>Nunca economize em fonte genérica. Busque certificação 80 Plus real, PFC ativo e folga de potência.</p>
+          </article>
+          <article class="card tip-card">
+            <h3>4. SSD NVMe + Airflow</h3>
+            <p>Um SSD NVMe acelera sistema e cargas; gabinete com frente em mesh evita superaquecimento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" aria-labelledby="titulo-configurador">
+      <div class="container narrow-container">
+        <div class="section-head">
+          <h2 id="titulo-configurador">Configure sua necessidade</h2>
+          <p>Preencha os três campos abaixo para gerar a recomendação de build.</p>
+        </div>
+
+        <form id="form-montar" class="card form-card" novalidate>
+          <div class="form-group">
+            <label for="montar-orcamento">Orçamento disponível (em R$) <span class="req" aria-hidden="true">*</span></label>
+            <input type="number" id="montar-orcamento" name="orcamento" min="1800" max="50000" step="100" required placeholder="Ex.: 4500" aria-describedby="ajuda-orcamento erro-orcamento">
+            <p id="ajuda-orcamento" class="field-help">Informe um valor entre R$ 1.800 e R$ 50.000 (referência de mercado nacional para peças novas).</p>
+            <div class="quick-chips" role="group" aria-label="Sugestões rápidas de orçamento">
+              <button type="button" class="chip-btn" data-budget="2600">R$ 2.600</button>
+              <button type="button" class="chip-btn" data-budget="4500">R$ 4.500</button>
+              <button type="button" class="chip-btn" data-budget="7000">R$ 7.000</button>
+              <button type="button" class="chip-btn" data-budget="11000">R$ 11.000</button>
+              <button type="button" class="chip-btn" data-budget="16000">R$ 16.000</button>
+            </div>
+            <span id="erro-orcamento" class="field-error" role="alert"></span>
+          </div>
+
+          <div class="form-row cols-2">
+            <div class="form-group">
+              <label for="montar-objetivo">Objetivo principal <span class="req" aria-hidden="true">*</span></label>
+              <select id="montar-objetivo" name="objetivo" required aria-describedby="erro-objetivo">
+                <option value="">Selecione um objetivo...</option>
+                <option value="games_competitivos">Games Competitivos (alto FPS em Full HD)</option>
+                <option value="games_aaa">Games AAA / Qualidade Gráfica (Full HD / Quad HD / 4K)</option>
+                <option value="trabalho_criacao">Trabalho Pesado (Edição de Vídeo, 3D, Render)</option>
+                <option value="produtividade_dev">Programação, Estudos e Uso Geral</option>
+              </select>
+              <span id="erro-objetivo" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="montar-marca">Preferência de marca <span class="req" aria-hidden="true">*</span></label>
+              <select id="montar-marca" name="marca" required aria-describedby="erro-marca">
+                <option value="">Selecione a marca...</option>
+                <option value="sem_preferencia">Sem preferência (melhor custo-benefício)</option>
+                <option value="amd">Preferência AMD (Ryzen + Radeon)</option>
+                <option value="intel">Preferência Intel (Core + GeForce)</option>
+                <option value="hibrido_amd_nvidia">AMD Ryzen + NVIDIA GeForce</option>
+              </select>
+              <span id="erro-marca" class="field-error" role="alert"></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Sugerir Build</button>
+            <button type="reset" class="btn btn-ghost" id="btn-limpar-montar">Limpar</button>
+          </div>
+        </form>
+
+        <section id="resultado-build" class="result-panel card animate-rise" aria-live="polite" hidden>
+          <div class="result-header">
+            <div>
+              <span class="pill-tag" id="build-badge">Build Sugerida</span>
+              <h3 id="build-titulo">Configuração Recomendada</h3>
+            </div>
+            <div class="price-pill" id="build-faixa-preco"></div>
+          </div>
+          <p id="build-resumo" class="result-summary"></p>
+          <div id="build-lista-pecas" class="parts-grid"></div>
+          <div class="tips-box">
+            <h4>Recomendações específicas para esta build</h4>
+            <ul id="build-dicas" class="check-list"></ul>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand"><strong>PCista Guider</strong> — Orientação prática em hardware e software.</p>
+        <p class="footer-note">Valores estimados com base em faixas médias de mercado para referência educativa.</p>
+      </div>
+      <nav aria-label="Links do rodapé">
+        <ul class="footer-links">
+          <li><a href="../index.html">Início</a></li>
+          <li><a href="avaliar-build.html">Avaliar Build</a></li>
+          <li><a href="guia-otimizacao.html">Guia de Otimização</a></li>
+          <li><a href="../index.html#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="../javascript/main.js"></script>
+  <script src="../javascript/montar.js"></script>
+</body>
+</html>
