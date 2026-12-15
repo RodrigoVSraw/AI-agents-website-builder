@@ -74,6 +74,8 @@ Este projeto implementa um fluxo automatizado em Python com três agentes de Int
 
 ---
 
+***Para se aprofundar mais no projeto leia a `documentacao.md`, e os logs em `.txt` que estão localizados na pasta `saida`***.
+
 ## 👨‍💻 Desenvolvedor
 
 **Rodrigo Raw**
