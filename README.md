@@ -1,3 +1,4 @@
+
 # PCista Guider — Sistema Multiagente de IA
 
 > Orquestração de agentes de IA para planejar, construir e revisar automaticamente uma aplicação web interativa.
@@ -16,7 +17,9 @@ Este projeto implementa um fluxo automatizado em Python com três agentes de Int
 
 ### 📸 Demonstração Visual
 
-- 
+<img width="1870" height="920" alt="Screenshot (28)" src="https://github.com/user-attachments/assets/3705e881-fb7c-4458-b7a9-e94c81dd6838" />
+
+<img width="1870" height="965" alt="Screenshot (29)" src="https://github.com/user-attachments/assets/260db48e-582c-45d9-8395-4595f539822e" />
 
 ## 🛠️ Tecnologias Utilizadas
 
