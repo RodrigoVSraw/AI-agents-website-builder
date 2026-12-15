@@ -1,4 +1,4 @@
-# Projeto "PCista Guider" - P2 Inteligência Artificial
+# Projeto "PCista Guider"
 
 ## Resumo de objetivos:
 
